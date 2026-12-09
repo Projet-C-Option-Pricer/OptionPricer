@@ -3,61 +3,55 @@
 #include <algorithm>
 #include <iostream>
 #include <cmath>
+#include <numbers>
 #include "EuropeanVanillaOption.h"
+#include "EuropeanDigitalOption.h"
+#include "OptionType.h"
 
+// Formules fermees pour les options europeennes vanilla et digitales.
 class BlackScholesPricer
 {
 
-private:
-	EuropeanVanillaOption* _option;
+private :
+	// Un seul de ces deux pointeurs est renseigne par le constructeur.
+	// Le pricer utilise l'option mais ne la detruit pas.
+	EuropeanVanillaOption* _vanillaOption;
+	EuropeanDigitalOption* _digitalOption;
+	// S0 : cours initial ; r : taux continu ; sigma : volatilite.
+	// Taux, volatilite et maturite doivent utiliser la meme unite de temps.
 	double _S0;
 	double _r;
 	double _sigma;
 
-	double ComputeD1() {
-		double K = _option->GetStrike();
-		double T = _option->getExpiry();
-
+	// Terme d1 commun aux formules de prix et de delta.
+	double ComputeD1(double K, double T) {
 		return (std::log(_S0 / K) + (_r + std::pow(_sigma, 2) / 2) * T) / (_sigma * std::sqrt(T));
 	}
 
+	// Fonction de repartition de la loi normale centree reduite.
 	double NormalCDF(double x) {
 		return std::erfc(-x / std::sqrt(2)) * 0.5;
 	}
-
-public:
-
-	BlackScholesPricer(EuropeanVanillaOption* option, double S0, double r, double sigma)
-		: _option(option), _S0(S0), _r(r), _sigma(sigma) {
+	
+	// Densite de cette meme loi, utilisee pour les deltas digitaux.
+	double NormalPDF(double x) {
+		return (1 / std::sqrt(2 * std::numbers::pi)) * std::exp(-std::pow(x, 2) / 2);
 	}
 
-	double price() {
-		double T = _option->getExpiry();
-		double K = _option->_strike;
+public : 
 
-		double d1 = ComputeD1();
-		double d2 = d1 - _sigma * std::sqrt(T);
+	BlackScholesPricer(EuropeanVanillaOption* option, double S0, double r, double sigma) 
+		: _vanillaOption(option),_digitalOption(nullptr), _S0(S0), _r(r), _sigma(sigma) { }
 
-		double callPrice = _S0 * NormalCDF(d1) - K * std::exp(-_r * T) * NormalCDF(d2);
+	BlackScholesPricer(EuropeanDigitalOption* option, double S0, double r, double sigma)
+		: _vanillaOption(nullptr), _digitalOption(option), _S0(S0), _r(r), _sigma(sigma) { }
 
-		double putPrice = -_S0 * NormalCDF(-d1) + K * std::exp(-_r * T) * NormalCDF(-d2);
+	
+	// Calcule le prix analytique de l'option vanilla ou digitale.
+	double operator()();	
 
-		if (_option->GetOptionType() == OptionType::call)
-			return callPrice;
-		else
-			return putPrice;
-	}
-
-	double delta() {
-
-		double T = _option->getExpiry();
-		double K = _option->_strike;
-
-		double d1 = ComputeD1();
-		if (_option->GetOptionType() == OptionType::call)
-			return NormalCDF(d1);
-		else
-			return NormalCDF(d1) - 1;
-	}
+	// Le delta mesure la sensibilite du prix au cours initial du sous-jacent.
+	double delta();
 };
 #endif
+

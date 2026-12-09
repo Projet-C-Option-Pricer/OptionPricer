@@ -2,7 +2,9 @@
 #define PUTOPTION_H
 #include <algorithm>
 #include "EuropeanVanillaOption.h"
+#include "OptionType.h"
 
+// Put europeen : gain positif quand le cours est inferieur au strike.
 class PutOption : public EuropeanVanillaOption
 {
 
@@ -18,6 +20,7 @@ public:
 	OptionType GetOptionType() override {
 		return OptionType::put;
 	}
+
 };
 
 #endif

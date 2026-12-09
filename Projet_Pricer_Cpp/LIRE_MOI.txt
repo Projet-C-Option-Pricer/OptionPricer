@@ -1,0 +1,5 @@
+﻿OptionPricer — Black Scholes
+
+Commence par Option.h, CallOption.h et BlackScholesPricer.cpp. main.cpp reprend les huit vérifications de payoff, de prix et de delta vanilla extraites du main du projet. EuropeanDigitalOption.h est requis car le pricer actuel connaît aussi cette famille.
+
+Ouvre OptionPricer.vcxproj dans Visual Studio avec les outils C++ pour le bureau. Sélectionne Debug et x64, puis lance avec Ctrl+F5. Le projet utilise C++20. Les fichiers communs sont inclus pour que ce dossier fonctionne seul.
