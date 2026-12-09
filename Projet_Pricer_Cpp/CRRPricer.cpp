@@ -54,17 +54,19 @@ double CRRPricer::operator()(bool closed_form) {
         // Probabilite risque-neutre d'une hausse sur un pas.
         double q = (_interest_rate - _down) / (_up - _down);
         double sum{ 0.0 };
-        // Coefficient C(N, i), mis a jour sans calculer de factorielles.
-        double binomial{1.0};
         // A l'echeance, le prix est directement le payoff.
         for (int i = 0; i <= _depth; ++i) {
 
             double S = _asset_price * std::pow(1 + _up, i) * std::pow(1 + _down, _depth - i);
             double payoff = _option->payoff(S);
-            double probability = binomial * std::pow(q, i) * std::pow(1 - q, _depth - i);
+            // C(N, i) q^i (1-q)^(N-i) calcule en logarithme : C(N, i) seul
+            // depasse la capacite d'un double des que N depasse environ 1000.
+            double logProbability = std::lgamma(_depth + 1.0) - std::lgamma(i + 1.0)
+                - std::lgamma(_depth - i + 1.0)
+                + i * std::log(q) + (_depth - i) * std::log(1 - q);
+            double probability = std::exp(logProbability);
 
             sum += probability * payoff;
-            binomial = binomial * (_depth-i)/(i+1);
         }
 
         // Actualisation sur les N pas de l'arbre.
