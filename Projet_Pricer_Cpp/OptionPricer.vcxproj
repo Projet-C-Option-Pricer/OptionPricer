@@ -146,6 +146,9 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Option.cpp" />
     <ClCompile Include="BlackScholesPricer.cpp" />
+    <ClCompile Include="CRRPricer.cpp" />
+    <ClCompile Include="AsianOption.cpp" />
+    <ClCompile Include="BlackScholesMCPricer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Option.h" />
@@ -154,7 +157,16 @@
     <ClInclude Include="CallOption.h" />
     <ClInclude Include="PutOption.h" />
     <ClInclude Include="BlackScholesPricer.h" />
+    <ClInclude Include="BinaryTree.h" />
+    <ClInclude Include="CRRPricer.h" />
+    <ClInclude Include="EuropeanDigitalPutOption.h" />
+    <ClInclude Include="EuropeanDigitalCallOption.h" />
     <ClInclude Include="EuropeanDigitalOption.h" />
+    <ClInclude Include="AsianOption.h" />
+    <ClInclude Include="AsianCallOption.h" />
+    <ClInclude Include="AsianPutOption.h" />
+    <ClInclude Include="BlackScholesMCPricer.h" />
+    <ClInclude Include="MT.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

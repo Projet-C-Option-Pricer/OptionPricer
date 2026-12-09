@@ -5,6 +5,10 @@
 #include <stdexcept>
 #include <vector>
 
+#include "BinaryTree.h"
+#include "CRRPricer.h"
+#include "EuropeanDigitalCallOption.h"
+#include "EuropeanDigitalPutOption.h"
 #include "BlackScholesPricer.h"
 #include "CallOption.h"
 #include "PutOption.h"
@@ -29,6 +33,20 @@ namespace {
             << " | obtenu = " << actual << " | attendu = " << expected << '\n';
     }
 
+    void checkCRR(const char* label, Option& option, double expected) {
+        // Les parametres CRR sont des rendements par pas, en decimales.
+        CRRPricer pricer(&option, 2, spot, 0.25, -0.25, 0.05);
+        const double backward = pricer();  // Premier appel, sans compute() explicite.
+        const double closedForm = pricer(true);
+
+        std::cout << label << '\n';
+        checkNear("  Backward induction", backward, expected);
+        checkNear("  Formule fermee", closedForm, expected);
+        checkNear("  Accord des deux methodes", backward, closedForm);
+        checkNear("  Racine de l'arbre", pricer.get(0, 0), expected);
+        checkNear("  Deuxieme appel", pricer(), expected);
+    }
+
 }  // namespace
 
 int main() {
@@ -49,6 +67,18 @@ int main() {
     checkNear("Delta call vanilla", bsCall.delta(), 0.636830651175619);
     checkNear("Prix put vanilla", bsPut(), 5.573526022256964);
     checkNear("Delta put vanilla", bsPut.delta(), -0.363169348824381);
+
+    EuropeanDigitalCallOption digitalCall(expiry, strike);
+    EuropeanDigitalPutOption digitalPut(expiry, strike);
+
+    std::cout << "\n--- Cox-Ross-Rubinstein ---\n";
+    // A deux pas, les cours finaux sont 56.25, 93.75 et 156.25.
+    // Avec q = 0.60, leurs probabilites sont 0.16, 0.48 et 0.36.
+    const double growth = 1.05 * 1.05;
+    checkCRR("Call vanilla", call, 0.36 * 56.25 / growth);
+    checkCRR("Put vanilla", put, (0.16 * 43.75 + 0.48 * 6.25) / growth);
+    checkCRR("Call digital", digitalCall, 0.36 / growth);
+    checkCRR("Put digital", digitalPut, (0.16 + 0.48) / growth);
 
     std::cout << '\n' << failures << " test(s) en echec.\n";
     return failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
