@@ -52,7 +52,7 @@ Projet_Pricer_Cpp/
 
 ## Compilation
 
-Ouvrir `Projet_Pricer_Cpp.sln` dans Visual Studio 2022 et compiler (C++17 ou plus).
+Ouvrir `Projet_Pricer_Cpp.sln` dans Visual Studio 2022 et compiler (C++20).
 Les fichiers de test avec les `main()` de notation sont disponibles sur DVL.
 
 ---

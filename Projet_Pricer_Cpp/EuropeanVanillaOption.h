@@ -3,13 +3,9 @@
 #include <iostream>
 #include <stdexcept>
 #include "Option.h"
+#include "OptionType.h"
 
-enum class OptionType {
-
-	call,
-	put
-};
-
+// Base abstraite des calls et puts europeens vanilla.
 class EuropeanVanillaOption : public Option
 {
 private:
@@ -24,11 +20,12 @@ public:
 			throw std::runtime_error("invalide expiry or strike");
 	}
 	virtual OptionType GetOptionType() = 0;
-
+	
+	// Autorise le pricer analytique a lire le strike prive.
 	friend class BlackScholesPricer;
 
-protected:
-
+protected :
+	
 	double GetStrike() {
 		return _strike;
 	}
