@@ -45,7 +45,7 @@ public :
 	void display() const {
 		for (int n = 0; n <= _depth; ++n) {
 			for (int i = 0; i <= n; ++i) {
-				std::cout << getNode(n, i) << "";
+				std::cout << getNode(n, i) << " ";
 			}
 			std::cout << std::endl;
 		}
