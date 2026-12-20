@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <limits>
 #include "CRRPricer.h"
 
 CRRPricer::CRRPricer(Option* option, int depth, double asset_price,
@@ -82,11 +84,10 @@ void CRRPricer::compute() {
             if (american) {
                 // H est la valeur d'attente. En cas d'egalite, on exerce.
                 const double intrinsic = _option->payoff(stockPrice(n, i));
-                const bool exercise = intrinsic >= H;
-                _exercise.setNode(n, i, exercise);
-                if (exercise) {
-                    H = intrinsic;
-                }
+                const double scale = std::max(std::abs(intrinsic), std::abs(H));
+                const double tol = 8.0 * std::numeric_limits<double>::epsilon() * scale;
+                _exercise.setNode(n, i, intrinsic >= H - tol);
+                H = std::max(intrinsic, H);
             }
             _pricetree.setNode(n, i, H);
         }
