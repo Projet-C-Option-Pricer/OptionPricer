@@ -28,6 +28,11 @@ public :
 		return false;
 	}
 	
+	// Seules les options americaines autorisent l'exercice avant l'echeance.
+	virtual bool isAmericanOption() {
+		return false;
+	}
+
 	double getExpiry() const {
 		return _expiry;
 	}

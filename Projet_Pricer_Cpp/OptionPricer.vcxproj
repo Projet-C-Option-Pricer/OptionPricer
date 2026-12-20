@@ -165,6 +165,9 @@
     <ClInclude Include="AsianOption.h" />
     <ClInclude Include="AsianCallOption.h" />
     <ClInclude Include="AsianPutOption.h" />
+    <ClInclude Include="AmericanOption.h" />
+    <ClInclude Include="AmericanCallOption.h" />
+    <ClInclude Include="AmericanPutOption.h" />
     <ClInclude Include="BlackScholesMCPricer.h" />
     <ClInclude Include="MT.h" />
   </ItemGroup>

@@ -54,9 +54,8 @@ double BlackScholesPricer::delta() {
 
         double T = _vanillaOption->getExpiry();
         double K = _vanillaOption->_strike;
-        // d2 s'obtient en retirant sigma * sqrt(T) a d1.
+        // Le delta vanilla ne depend que de d1.
         double d1 = ComputeD1(K, T);
-        double d2 = d1 - _sigma * std::sqrt(T);
 
         if (_vanillaOption->GetOptionType() == OptionType::call) {
             return NormalCDF(d1);
