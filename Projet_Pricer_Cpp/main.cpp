@@ -85,6 +85,13 @@ namespace {
         // A 75, le call vaut zero dans les deux branches. L'egalite donne true.
         checkNear("Exercice en cas d'egalite", callTree.getExercise(1, 0), true);
         checkNear("Prix call americain", callTree(), 0.36 * 56.25 / (1.05 * 1.05));
+
+        // Egalite exacte en reel, mais l'arrondi double donne une attente de 50.000000000000007.
+        AmericanCallOption tieCall(1.0, 50.0);
+        CRRPricer tieTree(&tieCall, 1, 100.0, 0.1, -0.1, 0.0);
+        tieTree.compute();
+        checkNear("Exercice a egalite positive", tieTree.getExercise(0, 0), true);
+        checkNear("Prix a egalite positive", tieTree(), 50.0);
     }
 
 }  // namespace
