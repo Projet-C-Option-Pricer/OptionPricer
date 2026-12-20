@@ -15,6 +15,11 @@ BlackScholesMCPricer::BlackScholesMCPricer(Option* option, double initial_price,
         throw std::invalid_argument("The option pointer is null");
     }
 
+    // Une simulation du payoff final ne tient pas compte de l'exercice anticipe.
+    if (option->isAmericanOption()) {
+        throw std::invalid_argument("Use CRRPricer for American options");
+    }
+
     if (!std::isfinite(initial_price) || initial_price <= 0.0
         || !std::isfinite(interest_rate)
         || !std::isfinite(volatility) || volatility < 0.0
