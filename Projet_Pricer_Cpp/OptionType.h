@@ -7,4 +7,7 @@ enum class OptionType {
     put
 };
 
+// Le sujet utilise optionType avec un o minuscule.
+using optionType = OptionType;
+
 #endif
